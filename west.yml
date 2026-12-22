@@ -1,11 +1,26 @@
 manifest:
+  defaults:
+    revision: main
   remotes:
-    - name: remote-name
-      url-base: https://github.com/remote-name
+    # Additional modules containing boards/shields/custom code can be listed here as well
+    # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: letmegobacktosleep
+      url-base: https://github.com/letmegobacktosleep
+    - name: badjeff
+      url-base: https://github.com/badjeff
+    - name: gudzpoz
+      url-base: https://github.com/gudzpoz
   projects:
     # Together with the above defined remote, this refers to a module located at
     # https://github.com/remote-name/repository-name
-    - name: repository-name
-      remote: remote-name
-      # This points to a west manifest file in the remote module for further imports
-      import: west.yml
+    - name: zmk
+      remote: zmkfirmware
+      import: app/west.yml
+    - name: zmk-behavior-key-tempo
+      remote: badjeff
+      revision: main
+    - name: zmk-rgb-matrix
+      remote: gudzpoz
+      revision: main

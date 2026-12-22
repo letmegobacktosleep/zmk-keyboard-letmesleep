@@ -1,0 +1,3 @@
+# No whitespace after the comma or in your keyboard name!
+config SHIELD_LETMESLEEP68D76R
+    def_bool $(shields_list_contains,letmesleep68d76r)

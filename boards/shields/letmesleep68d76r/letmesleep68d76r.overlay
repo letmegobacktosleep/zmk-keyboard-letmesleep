@@ -1,0 +1,376 @@
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <dt-bindings/led/led.h>
+#include <dt-bindings/keypaw/rgb_matrix.h>
+#include "letmesleep68d76r-layouts.dtsi"
+
+/* @main
+west build -p -b nice_nano@2 \
+-S studio-rpc-usb-uart \
+-S zmk-usb-logging --  \
+-DCONFIG_ZMK_STUDIO=y  \
+-DSHIELD="letmesleep68d76r" \
+-DZMK_CONFIG="/workspaces/zmk-modules/zmk-keyboard-newkeyboard" \
+-DZMK_EXTRA_MODULES="/workspaces/zmk-modules/zmk-keyboard-newkeyboard" \
+-DZMK_EXTRA_MODULES="/workspaces/zmk-modules/zmk-rgb-matrix"
+*/
+
+&pinctrl {
+    spi3_default: spi3_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+        };
+    };
+
+    spi3_sleep: spi3_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+            low-power-enable;
+        };
+    };
+};
+
+&spi3 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+
+    pinctrl-0 = <&spi3_default>;
+    pinctrl-1 = <&spi3_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    led_strip: ws2812@0 {
+        compatible = "worldsemi,ws2812-spi";
+        /* SPI */
+        reg = <0>; /* ignored, but necessary for SPI bindings */
+        spi-max-frequency = <4000000>;
+        /* WS2812 */
+        chain-length = <76>; /* number of LEDs */
+        spi-one-frame = <0x70>;
+        spi-zero-frame = <0x40>;
+        color-mapping = <LED_COLOR_ID_GREEN LED_COLOR_ID_RED LED_COLOR_ID_BLUE>;
+    };
+};
+
+/ {
+
+    kscan0: kscan_matrix {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+
+        col-gpios
+            = <&gpio0 29 GPIO_ACTIVE_HIGH>
+            , <&gpio0 2  GPIO_ACTIVE_HIGH>
+            , <&gpio1 15 GPIO_ACTIVE_HIGH>
+            , <&gpio0 17 GPIO_ACTIVE_HIGH>
+            , <&gpio0 20 GPIO_ACTIVE_HIGH>
+            , <&gpio0 22 GPIO_ACTIVE_HIGH>
+            , <&gpio0 24 GPIO_ACTIVE_HIGH>
+            ;
+
+        row-gpios
+            = <&gpio0 8  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 0  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 4  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 6  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 31 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio1 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            , <&gpio0 9  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+            ;
+    };
+
+    default_transform: matrix_transform0 {
+        compatible = "zmk,matrix-transform";
+        rows    = <10>;
+        columns = <7>;
+        map = <
+            /* Row 0 */
+            RC(0,0)     RC(0,1)     RC(0,2)     RC(0,3)     RC(0,4)     RC(0,5)     RC(0,6)
+            RC(5,6)     RC(5,5)     RC(5,4)     RC(5,3)     RC(5,2)     RC(5,1)     RC(5,0)
+            /* Row 1 */
+            RC(1,0)     RC(1,1)     RC(1,2)     RC(1,3)     RC(1,4)     RC(1,5)     RC(1,6)
+            RC(6,6)     RC(6,5)     RC(6,4)     RC(6,3)     RC(6,2)     RC(6,1)     RC(6,0)
+            /* Row 2 */
+            RC(2,0)     RC(2,1)     RC(2,2)     RC(2,3)     RC(2,4)     RC(2,5)     RC(2,6)
+            RC(4,6)     RC(9,6)
+            RC(7,6)     RC(7,5)     RC(7,4)     RC(7,3)     RC(7,2)     RC(7,1)     RC(7,0)
+            /* Row 3 */
+            RC(3,0)     RC(3,1)     RC(3,2)     RC(3,3)     RC(3,4)     RC(3,5)     RC(3,6)
+            RC(8,6)     RC(8,5)     RC(8,4)     RC(8,3)     RC(8,2)     RC(8,1)     RC(8,0)
+            /* Row 4 */
+            RC(4,0)     RC(4,1)     RC(4,2)     RC(4,4)     RC(4,5)
+            RC(9,5)     RC(9,4)     RC(9,2)     RC(9,1)     RC(9,0)
+        >;
+    };
+
+    rgb_matrix: rgb {
+        compatible = "keypaw,rgb-matrix";
+        #binding-cells = <2>;
+        strip = <&led_strip>;
+        physical-layout = <&physical_layout0>;
+        mapping = <
+            6 5 4 3 2 1 0
+            14 15 16 17 18 19 20
+            35 34 33 32 31 30 29 28
+            44 45 46 47 48 49 50
+            62 61 60 59 58
+            KP_RGB_NO_KEY(712, 427) KP_RGB_NO_KEY(712, 377) KP_RGB_NO_KEY(712, 327) KP_RGB_NO_KEY(712, 277)
+            KP_RGB_NO_KEY(787, 277) KP_RGB_NO_KEY(787, 327) KP_RGB_NO_KEY(787, 377) KP_RGB_NO_KEY(787, 427)
+            67 66 65 64 63
+            51 52 53 54 55 56 57
+            43 42 41 40 39 38 37 36
+            21 22 23 24 25 26 27
+            13 12 11 10 9 8 7
+        >;
+    };
+
+    chosen {
+        zmk,physical-layout = &physical_layout0;
+        // Other chosen items
+    };
+
+};
+
+&rgb_matrix {
+    initial-on;
+    initial-brightness = <30>;
+    zone: zone {
+        compatible = "keypaw,rgb-overlay";
+        controllable;
+        #binding-cells = <2>;
+        all-leds;
+        initial-effect = <0>;
+        fx_solid: fx_solid {
+            compatible = "keypaw,rgb-matrix-solid";
+            color = <0xFF0000>; duration = <4000>;
+        };
+        fx_breathe: fx_breathe {
+            compatible = "keypaw,rgb-matrix-breathe";
+            mode = "brightness";
+            color = <0x0000FF>;
+        };
+        fx_breathe_river: fx_breathe_river {
+            compatible = "keypaw,rgb-matrix-breathe";
+            mode = "river";
+            color = <0x0000FF>;
+        };
+        fx_breathe_hue: fx_breathe_hue {
+            compatible = "keypaw,rgb-matrix-breathe";
+            mode = "hue";
+            color = <0x0000FF>;
+        };
+        fx_breathe_pendulum: fx_breathe_pendulum {
+            compatible = "keypaw,rgb-matrix-breathe";
+            mode = "pendulum";
+            color = <0x0000FF>;
+        };
+        fx_breathe_wave: fx_breathe_wave {
+            compatible = "keypaw,rgb-matrix-breathe";
+            mode = "wave";
+            color = <0x0000FF>;
+        };
+        fx_spectrum: fx_spectrum {
+            compatible = "keypaw,rgb-matrix-spectrum";
+        };
+        fx_rainbow: fx_rainbow {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "x";
+        };
+        fx_rainbow_y: fx_rainbow_y {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "y";
+        };
+        fx_rainbow_radial: fx_rainbow_radial {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "radial";
+        };
+        fx_rainbow_pinwheel: fx_rainbow_pinwheel {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "pinwheel";
+        };
+        fx_rainbow_spiral: fx_rainbow_spiral {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "spiral";
+        };
+        fx_rainbow_chevron: fx_rainbow_chevron {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "chevron";
+        };
+        fx_rainbow_flag: fx_rainbow_flag {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "flag";
+        };
+        fx_rainbow_in: fx_rainbow_in {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "x";
+            direction = "in";
+        };
+        fx_rainbow_dual: fx_rainbow_dual {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            /* `dual` picks two centres, so it only reads against a radial
+            * basis; with basis x it renders exactly like plain x. */
+            basis = "radial";
+            direction = "dual";
+        };
+        fx_rainbow_bloom: fx_rainbow_bloom {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "x";
+            direction = "bloom";
+        };
+        fx_rainbow_solid: fx_rainbow_solid {
+            compatible = "keypaw,rgb-matrix-rainbow";
+            basis = "x";
+            palette = "solid";
+            color = <0x00FFFF>;
+        };
+        fx_band: fx_band {
+            compatible = "keypaw,rgb-matrix-band";
+            channel = "sat";
+            shape = "linear";
+            color = <0x00FF00>;
+        };
+        fx_band_pinwheel: fx_band_pinwheel {
+            compatible = "keypaw,rgb-matrix-band";
+            channel = "sat";
+            shape = "pinwheel";
+            color = <0x00FF00>;
+        };
+        fx_band_spiral: fx_band_spiral {
+            compatible = "keypaw,rgb-matrix-band";
+            channel = "sat";
+            shape = "spiral";
+            color = <0x00FF00>;
+        };
+        fx_band_val: fx_band_val {
+            compatible = "keypaw,rgb-matrix-band";
+            channel = "val";
+            shape = "linear";
+            color = <0x00FF00>;
+        };
+        fx_reactive: fx_reactive {
+            compatible = "keypaw,rgb-matrix-reactive";
+            spread = "point";
+            color = <0xFFFFFF>;
+            duration = <500>;
+        };
+        fx_reactive_disc: fx_reactive_disc {
+            compatible = "keypaw,rgb-matrix-reactive";
+            spread = "disc";
+            spread-radius = <250>;
+            color = <0xFFFFFF>;
+            duration = <500>;
+        };
+        fx_reactive_cross: fx_reactive_cross {
+            compatible = "keypaw,rgb-matrix-reactive";
+            spread = "cross";
+            color = <0xFFFFFF>;
+            duration = <500>;
+        };
+        fx_reactive_nexus: fx_reactive_nexus {
+            compatible = "keypaw,rgb-matrix-reactive";
+            spread = "nexus";
+            spread-radius = <250>;
+            color = <0xFFFFFF>;
+            duration = <500>;
+        };
+        fx_reactive_gradient: fx_reactive_gradient {
+            compatible = "keypaw,rgb-matrix-reactive";
+            spread = "disc";
+            palette = "gradient";
+            /* The palette only overrides hue (reactive.c keeps saturation
+            * from the preset), so an unsaturated preset renders every
+            * position hue as white. */
+            color = <0x00FFFF>;
+            duration = <500>;
+        };
+        fx_reactive_complement: fx_reactive_complement {
+            compatible = "keypaw,rgb-matrix-reactive";
+            spread = "disc";
+            palette = "complement";
+            color = <0x00FFFF>;
+            duration = <500>;
+        };
+        fx_reactive_multi: fx_reactive_multi {
+            compatible = "keypaw,rgb-matrix-reactive";
+            spread = "disc";
+            multi;
+            color = <0xFFFFFF>;
+            duration = <500>;
+        };
+        fx_ripple: fx_ripple {
+            compatible = "keypaw,rgb-matrix-ripple";
+            color = <0x00FFFF>;
+            duration = <2000>;
+        };
+        fx_rain: fx_rain {
+            compatible = "keypaw,rgb-matrix-rain";
+            mode = "pixel";
+            /* Hue is randomised per LED but saturation comes from the
+            * preset, so an unsaturated preset would fade every random hue
+            * to white. */
+            color = <0xFF0000>;
+        };
+        fx_rain_flow: fx_rain_flow {
+            compatible = "keypaw,rgb-matrix-rain";
+            mode = "flow";
+            color = <0xFF0000>;
+        };
+        fx_rain_drops: fx_rain_drops {
+            compatible = "keypaw,rgb-matrix-rain";
+            /* QMK's RAINDROPS: one random key's hue is nudged each step and
+            * the board never goes dark, so this preview is a lit mosaic
+            * drifting in hue rather than the flashes of Rain (pixel). */
+            mode = "drops";
+            color = <0xFF0000>;
+        };
+        fx_rain_jellybean: fx_rain_jellybean {
+            compatible = "keypaw,rgb-matrix-rain";
+            mode = "jellybean";
+            color = <0xFF0000>;
+        };
+        fx_rain_fractal: fx_rain_fractal {
+            compatible = "keypaw,rgb-matrix-rain";
+            mode = "fractal";
+            color = <0xFF0000>;
+        };
+        fx_starlight: fx_starlight {
+            compatible = "keypaw,rgb-matrix-starlight";
+            color = <0xFFFFFF>;
+        };
+        fx_starlight_smooth: fx_starlight_smooth {
+            compatible = "keypaw,rgb-matrix-starlight";
+            smooth;
+            color = <0xFFFFFF>;
+        };
+        fx_starlight_dual_hue: fx_starlight_dual_hue {
+            compatible = "keypaw,rgb-matrix-starlight";
+            dual-hue;
+            /* Hue jitter is invisible on an unsaturated preset. */
+            color = <0x00FFFF>;
+        };
+        fx_starlight_dual_sat: fx_starlight_dual_sat {
+            compatible = "keypaw,rgb-matrix-starlight";
+            dual-sat;
+            color = <0x00FFFF>;
+        };
+        fx_heatmap: fx_heatmap {
+            compatible = "keypaw,rgb-matrix-heatmap";
+            spread = <300>;
+        };
+        fx_heatmap_no_spread: fx_heatmap_no_spread {
+            compatible = "keypaw,rgb-matrix-heatmap";
+            spread = <0>;
+        };
+        fx_digital_rain: fx_digital_rain {
+            compatible = "keypaw,rgb-matrix-digital-rain";
+            color = <0x00FF00>;
+        };
+    };
+};
+
+&physical_layout0 {
+    kscan     = <&kscan0>;            // Label of the kscan node this layout uses
+    transform = <&default_transform>; // Label of the matrix transform this layout uses
+};

@@ -1,0 +1,7 @@
+if SHIELD_LETMESLEEPODIN75
+
+# Name must be less than 16 characters long!
+config ZMK_KEYBOARD_NAME
+    default "sleep_odin75"
+
+endif

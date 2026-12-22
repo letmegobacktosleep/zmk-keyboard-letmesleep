@@ -1,0 +1,9 @@
+file_format: "1"
+id: letmesleep68d76r
+name: letmesleep68d76r
+type: shield
+url: https://github.com/letmegobacktosleep/
+requires: [pro_micro]
+features:
+  - keys
+  - studio

@@ -1,0 +1,9 @@
+file_format: "1"
+id: letmesleepodin75
+name: Odin 75 (lms)
+type: shield
+url: https://github.com/letmegobacktosleep/
+requires: [pro_micro]
+features:
+  - keys
+  - studio
