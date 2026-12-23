@@ -1,0 +1,9 @@
+file_format: "1"
+id: vanagon_choc
+name: Vanagon Choc
+type: shield
+url: https://github.com/letmegobacktosleep/zmk-keyboard-letmesleep
+requires: [nice_nano@2]
+features:
+  - keys
+  - studio

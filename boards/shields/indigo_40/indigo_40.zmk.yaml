@@ -1,0 +1,9 @@
+file_format: "1"
+id: indigo_40
+name: Indigo 40
+type: shield
+url: https://github.com/letmegobacktosleep/zmk-keyboard-letmesleep
+requires: [nice_nano@2]
+features:
+  - keys
+  - studio

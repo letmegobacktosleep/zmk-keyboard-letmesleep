@@ -2,8 +2,8 @@ file_format: "1"
 id: letmesleep68d76r
 name: letmesleep68d76r
 type: shield
-url: https://github.com/letmegobacktosleep/
-requires: [pro_micro]
+url: https://github.com/letmegobacktosleep/zmk-keyboard-letmesleep
+requires: [nice_nano@2]
 features:
   - keys
   - studio
